@@ -1,17 +1,51 @@
 @use "@styles/base";
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
 body {
+  width: 380px;
+  min-height: 40px;
   background: base.$lightgray;
+  color: base.$white;
+  font-family: base.$font-family;
+  scrollbar-color: base.$darksilver base.$darkgray;
+  scrollbar-width: thin;
+}
+
+:global(#__root) {
+  width: 100%;
 }
 
 .popup {
-  max-width: 550px;
-  float: right;
+  width: 380px;
+  min-height: 40px;
+  background: base.$lightgray;
 }
 
 .feedback {
-  padding: 0.3rem 0.5rem;
+  padding: 0.45rem 0.6rem;
   color: base.$white;
   font-family: base.$font-family;
+  font-size: 13px;
+  font-weight: normal;
   background-color: base.$gray;
+}
+
+.linkButton {
+  color: #ff6b7a;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  &:hover {
+    color: base.$white;
+  }
 }

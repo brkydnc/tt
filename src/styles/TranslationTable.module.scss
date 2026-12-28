@@ -2,14 +2,29 @@
 
 .table {
   width: 100%;
+  border-collapse: collapse;
   font-family: base.$font-family;
+  font-size: 13px;
   color: base.$white;
   overflow-wrap: anywhere;
 }
 
+.contentTable {
+  font-size: 12px;
+  table-layout: fixed;
+
+  .cell:last-child {
+    padding-right: 14px;
+  }
+}
+
 .row {
   background: base.$lightgray;
-  border: 1px solid base.$darkgray;
+  border-top: 1px solid base.$darkgray;
+
+  &:first-child {
+    border-top: none;
+  }
 
   &:nth-child(odd) {
     background: base.$gray;
@@ -18,20 +33,34 @@
 
 .cell {
   max-width: 180px;
-  padding: 0.1rem 0.5rem;
+  padding: 3px 6px;
   vertical-align: middle;
+  line-height: 1.35;
 
-  * {
+  &:last-child {
+    padding-right: 14px;
+  }
+
+  > * {
     margin-right: 5px;
   }
+
+  > *:last-child {
+    margin-right: 0;
+  }
+}
+
+.wordClass {
+  font-style: italic;
 }
 
 .badge {
   display: inline-block;
-  padding: 3px 7px;
-  font-size: 12px;
-  line-height: 1;
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 1.1;
   border-radius: 10px;
   font-weight: bold;
   background-color: base.$silver;
+  color: #ffffff;
 }

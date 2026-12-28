@@ -1,13 +1,18 @@
 @use "@styles/base";
 
 .container {
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.3rem 0.5rem;
-  min-width: 180px;
   position: sticky;
   top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  width: 100%;
+  padding: 0 10px 0 16px;
+  box-sizing: border-box;
   font-family: base.$font-family;
+  font-size: 14px;
   border-bottom: 2px solid base.$red;
   color: base.$white;
   background: base.$lightgray;
@@ -15,10 +20,34 @@
 
 .input {
   flex: 1;
+  min-width: 0;
+  height: 100%;
+  font: inherit;
+  border: none;
+  outline: none;
+  color: base.$white;
+  background: transparent;
+
+  &::placeholder {
+    color: #b5b5b5;
+  }
 }
 
 .dictionary {
+  flex-shrink: 0;
   user-select: none;
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  outline: none;
+  padding: 2px 4px;
+  color: base.$white;
+  background: base.$lightgray;
+
+  option {
+    color: base.$white;
+    background: base.$gray;
+  }
 
   &:hover {
     color: #dfdfdf;
@@ -26,6 +55,7 @@
 }
 
 .pronunciationContainer {
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
   align-items: center;

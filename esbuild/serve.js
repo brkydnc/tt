@@ -1,13 +1,24 @@
-import esbuild from 'esbuild';
-import open from 'open';
-import { OUT_DIR, backgroundScriptOptions, contentScriptOptions, optionsPageOption, popupPageOptions } from './options.js';
+import esbuild from "esbuild";
+import open from "open";
+import {
+  OUT_DIR,
+  backgroundScriptOptions,
+  contentScriptOptions,
+  optionsPageOption,
+  popupPageOptions,
+} from "./options.js";
+
+const contentServeOptions = {
+  ...contentScriptOptions,
+  entryPoints: ["src/content/index.tsx", "src/content/index.html"],
+};
 
 const TARGET_OPTIONS_INDEX = {
-  "popup": popupPageOptions,
-  "options": optionsPageOption,
-  "background": backgroundScriptOptions,
-  "content": contentScriptOptions,
-}
+  popup: popupPageOptions,
+  options: optionsPageOption,
+  background: backgroundScriptOptions,
+  content: contentServeOptions,
+};
 
 let TARGET = process.env["TARGET"];
 let TARGET_OPTIONS = TARGET_OPTIONS_INDEX[TARGET];

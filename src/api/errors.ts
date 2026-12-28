@@ -15,7 +15,29 @@ export class IncompatibilityError extends Error {
 // thrown.
 export class ElementNotFoundError extends IncompatibilityError {
   constructor() {
-    super("Element not found, DOM layout might have been changed.")
+    super("Element not found, DOM layout might have been changed.");
     this.name = "ElementNotFoundError";
+  }
+}
+
+export class CloudflareChallengeError extends Error {
+  public readonly url: string;
+
+  constructor(url: string) {
+    super("Tureng requested a Cloudflare security check.");
+    this.name = "CloudflareChallengeError";
+    this.url = url;
+  }
+}
+
+export class HttpError extends Error {
+  public readonly status: number;
+  public readonly url: string;
+
+  constructor(status: number, url: string) {
+    super(`Tureng returned HTTP ${status}.`);
+    this.name = "HttpError";
+    this.status = status;
+    this.url = url;
   }
 }

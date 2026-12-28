@@ -1,28 +1,29 @@
-import chokidar from 'chokidar';
-import esbuild from 'esbuild';
-import { ALL, zipBuildArtifacts } from './build.js';
+import chokidar from "chokidar";
+import esbuild from "esbuild";
+import { ALL, writeChromeManifest, zipBuildArtifacts } from "./build.js";
 
-const contexts = await Promise.all(ALL.map(esbuild.context));
+const contexts = await Promise.all(ALL.map((opts) => esbuild.context(opts)));
 
-const rebuildAll = async (contexts) => {
+const rebuildAll = async (ctxs) => {
   try {
-    const jobs = contexts.map(ctx => ctx.rebuild());
-    await Promise.all(jobs);
+    await Promise.all(ctxs.map((ctx) => ctx.rebuild()));
+    writeChromeManifest();
     zipBuildArtifacts();
-    console.log("✅ Build successful.")
+    console.log("✅ Build successful.");
   } catch (e) {
-    console.log("❌ Build failed.")
+    console.error("❌ Build failed.", e);
   }
-}
+};
 
-const watcherEventListener = async (contexts) => {
+const watcherEventListener = async (ctxs) => {
   console.log("⌛️ Rebuilding...");
-  return await rebuildAll(contexts);
-}
+  return rebuildAll(ctxs);
+};
 
-rebuildAll(contexts);
+await rebuildAll(contexts);
 
-const watcher = chokidar.watch(["src", "manifest.json"], { ignoreInitial: true })
-  .on('add', () => watcherEventListener(contexts))
-  .on('change', () => watcherEventListener(contexts))
-  .on('unlink', () => watcherEventListener(contexts));
+chokidar
+  .watch(["src", "manifest.json"], { ignoreInitial: true })
+  .on("add", () => watcherEventListener(contexts))
+  .on("change", () => watcherEventListener(contexts))
+  .on("unlink", () => watcherEventListener(contexts));
