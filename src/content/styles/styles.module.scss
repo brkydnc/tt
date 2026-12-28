@@ -1,18 +1,125 @@
 @use "@styles/base";
 
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .button {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
   border-radius: 3px;
-  border: 1px solid var(--tureng-translate-button-border);
+  border: 1px solid base.$darkred;
   position: fixed;
   z-index: 2147483647;
   cursor: pointer;
   overflow: hidden;
+  background: base.$red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 100ms ease-out;
   box-shadow:
     0 1px 1px rgba(0, 0, 0, 0.18),
     0 2px 2px rgba(0, 0, 0, 0.18),
     0 4px 4px rgba(0, 0, 0, 0.18),
     0 6px 8px rgba(0, 0, 0, 0.18),
     0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+.buttonIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.panel {
+  width: 280px;
+  max-height: 220px;
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: base.$white;
+  font-family: base.$font-family;
+  font-size: 12px;
+  background: base.$gray;
+  border: 2px solid base.$darkgray;
+  border-radius: 2px;
+  animation: fadeIn 100ms ease-out;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.18),
+    0 2px 2px rgba(0, 0, 0, 0.18),
+    0 4px 4px rgba(0, 0, 0, 0.18),
+    0 6px 8px rgba(0, 0, 0, 0.18),
+    0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+.panelHeader {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-bottom: 3px solid base.$red;
+  background: base.$lightgray;
+}
+
+.panelBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-color: base.$darksilver base.$darkgray;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: base.$darksilver;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: base.$darkgray;
+  }
+}
+
+.panelTitle {
+  font-family: base.$font-family;
+  font-size: 12px;
+  font-weight: bold;
+  color: base.$white;
+  word-break: break-word;
+}
+
+.pronunciationContainer {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
