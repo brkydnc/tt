@@ -11,7 +11,8 @@
   },
   "scripts": {
     "test": "jest",
-    "clean": "rm -rf build/ && rm tt.xpi",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf build tt.xpi tt-chrome.zip",
     "build": "node esbuild/build.js",
     "serve": "node esbuild/serve.js",
     "watch": "node esbuild/watch.js"
